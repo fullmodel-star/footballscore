@@ -3,6 +3,12 @@
 > 2026 世界盃推估器（離線可安裝 PWA）。完整模型說明見 `世界盃推估器_說明文件.md`。
 > 發版提醒：每次改 `index.html`／`世界盃資料.js` 後，記得更新 `sw.js` 的 `CACHE`（如 `wc2026-v4.5`），使用者重開才會換到新版。
 
+## 2026-11-28 · 安裝圖示換成 v5 光影署名版（老闆 2026-11-28 核准；sw wc2026-v4.9.0→wc2026-v4.9.1）
+
+- 正式檔來源 `05_品牌資源_App圖示_正式檔_安裝icon_其他家族ifa26\`：換 apple-touch-icon.png（改用 `fifa26-apple-touch.png`）、favicon-32.png、icon-192／512.png、icon-maskable-512.png；favicon.svg 改內嵌 `fifa26-64.png`（去字版）。
+- 分享卡 `og-fifa26.png` 用 `og_app_card.py 800` 重產；index.html 的 og:image／twitter:image `?v=20260903-1→20261128-1`。品牌檢核 0 FAIL（1 WARN＝沒有 brand.config.json，既有）。
+- 部署前核對：線上 index.html／sw.js 與 git HEAD 21b0358 逐位元一致（下方 10-21 兩筆寫「未 push」已過時，實際 10-21 已 push 上線）。commit 後 push 到 main，GitHub Pages 自動發布。
+
 ## 2026-10-21 · 回顧版：賽事已結束 → 首頁改「賽前推估存檔」（sw wc2026-v4.8.1→wc2026-v4.9.0；頁首副標 v4.8→v4.9；**已 commit，未部署（未 push）**；NEWS_FIX_V 不動＝46）
 
 - **為什麼**：2026 世界盃已在 7 月結束，但 App 只收錄 4／103 場官方賽果，首頁仍是「冠軍是誰？」「近期賽事」「賽果記錄進度 4/103」，歷史分頁 6/13 起每天「賽果 0/N」，看起來像賽事還在進行。老闆決定選項 B：改成回顧版（QA 報告 `04_管理工具\_docs\QA_2026-10-21\D_800_605\報告.md` 觀察第 5 項）。
