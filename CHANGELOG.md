@@ -5,7 +5,7 @@
 
 ## 2026-11-28 · 安裝圖示換成 v5 光影署名版（老闆 2026-11-28 核准；sw wc2026-v4.9.0→wc2026-v4.9.1）
 
-- 正式檔來源 `05_品牌資源_App圖示_正式檔_安裝icon_其他家族ifa26\`：換 apple-touch-icon.png（改用 `fifa26-apple-touch.png`）、favicon-32.png、icon-192／512.png、icon-maskable-512.png；favicon.svg 改內嵌 `fifa26-64.png`（去字版）。
+- 正式檔來源 `05_品牌資源\03_App圖示_正式檔\02_安裝icon_其他家族\fifa26\`：換 apple-touch-icon.png（改用 `fifa26-apple-touch.png`）、favicon-32.png、icon-192／512.png、icon-maskable-512.png；favicon.svg 改內嵌 `fifa26-64.png`（去字版）。
 - 分享卡 `og-fifa26.png` 用 `og_app_card.py 800` 重產；index.html 的 og:image／twitter:image `?v=20260903-1→20261128-1`。品牌檢核 0 FAIL（1 WARN＝沒有 brand.config.json，既有）。
 - 部署前核對：線上 index.html／sw.js 與 git HEAD 21b0358 逐位元一致（下方 10-21 兩筆寫「未 push」已過時，實際 10-21 已 push 上線）。commit 後 push 到 main，GitHub Pages 自動發布。
 
