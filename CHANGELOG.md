@@ -6,6 +6,7 @@
 ## 2026-12-02 · 分享卡換放大版母版（?v=20261202；sw wc2026-v4.9.1→wc2026-v4.9.2）
 - `og-fifa26.png` 由主工作階段用共用母版重產（名稱、副標字放大）；index.html 的 og:image／twitter:image `?v=20261128-1→20261202`。
 - 部署前基準：github.io 的 index.html／sw.js 與 HEAD（d801163）去 CR 後一致。部署：push 到 main（GitHub Pages）＋ ridgeline-apps 合併站（非本次 App 的檔換回線上版）。
+- 2026-12-02 補記：github.io 線上 index.html／sw.js／og-fifa26.png 與 commit 2e7dc63 一致；ridgeline-apps 合併站部署 7fe6d931（以線上 fc7c99a1 為基準，名片管理等非本支的檔換回線上版；部署後 121 檔逐檔相同，線上分享卡 cmp 相同）。
 
 ## 2026-11-28 · 安裝圖示換成 v5 光影署名版（老闆 2026-11-28 核准；sw wc2026-v4.9.0→wc2026-v4.9.1）
 
