@@ -3,6 +3,10 @@
 > 2026 世界盃推估器（離線可安裝 PWA）。完整模型說明見 `世界盃推估器_說明文件.md`。
 > 發版提醒：每次改 `index.html`／`世界盃資料.js` 後，記得更新 `sw.js` 的 `CACHE`（如 `wc2026-v4.5`），使用者重開才會換到新版。
 
+## 2026-12-02 · 分享卡換放大版母版（?v=20261202；sw wc2026-v4.9.1→wc2026-v4.9.2）
+- `og-fifa26.png` 由主工作階段用共用母版重產（名稱、副標字放大）；index.html 的 og:image／twitter:image `?v=20261128-1→20261202`。
+- 部署前基準：github.io 的 index.html／sw.js 與 HEAD（d801163）去 CR 後一致。部署：push 到 main（GitHub Pages）＋ ridgeline-apps 合併站（非本次 App 的檔換回線上版）。
+
 ## 2026-11-28 · 安裝圖示換成 v5 光影署名版（老闆 2026-11-28 核准；sw wc2026-v4.9.0→wc2026-v4.9.1）
 
 - 正式檔來源 `05_品牌資源\03_App圖示_正式檔\02_安裝icon_其他家族\fifa26\`：換 apple-touch-icon.png（改用 `fifa26-apple-touch.png`）、favicon-32.png、icon-192／512.png、icon-maskable-512.png；favicon.svg 改內嵌 `fifa26-64.png`（去字版）。
