@@ -8,6 +8,7 @@
 - 主圖 `splash-art.webp`（GPT 繪製：夜間球場、中圈足球、彩帶；**無 FIFA 標誌、無獎盃、無國旗徽章**；828×1242，約 94KB），加進 sw 預先快取。題字：2026／世界盃推估器／「美加墨 48 強 · 賽前推估存檔」（照 App 現況：賽事已結束、賽前推估存檔，不暗示投注），落下彩帶；數字用本支 Nunito 900、中文用本支圓體 wc-round（每字已確認在子集內）。
 - **manifest `background_color` #F7F3EC→#0B1934**（主圖夜空色）：開場每次都出現，安裝版開機不先閃一下米白（比照 402／604）。theme_color 不動。
 - 測試：開場 `tests/run.mjs` 14/14；品牌檢核 0 FAIL（1 WARN 與先前相同）。
+- 部署前基準：github.io 的 index.html／sw.js／manifest.webmanifest 與 HEAD（3dadad6）去 CR 後一致。部署：push 到 main（commit f2816b0，github.io 部署後 4 檔與 commit 逐位元相同）＋ ridgeline-apps 合併站：以線上 fe9ecf14 為基準逐檔對齊（非本支 13 檔換回線上版；本支只差 index.html〔只多開場兩區塊〕、sw.js、manifest、splash-art.webp），部署 44da57dd（只上傳 4 檔），部署網址與正式網域 122 檔逐檔相同。⚠ 打包腳本的劍來來源資料夾（Desktop\劍來小說完整劇情）已不在本機，這次用 GitHub repo 的副本打包（內容與線上相同）。
 
 ## 2026-12-02 · 分享卡換放大版母版（?v=20261202；sw wc2026-v4.9.1→wc2026-v4.9.2）
 - `og-fifa26.png` 由主工作階段用共用母版重產（名稱、副標字放大）；index.html 的 og:image／twitter:image `?v=20261128-1→20261202`。
