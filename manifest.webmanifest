@@ -9,7 +9,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7F3EC",
+  "background_color": "#0B1934",
   "theme_color": "#ECEBE4",
   "categories": ["sports", "entertainment", "utilities"],
   "icons": [
