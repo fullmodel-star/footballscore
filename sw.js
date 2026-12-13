@@ -51,7 +51,7 @@
    策略：同源 App 殼層用 stale-while-revalidate（離線可用、回連時自動更新）；
    跨源請求（ESPN 比分／新聞、openfootball、Open-Meteo、Google 字型）一律放行給瀏覽器，
    不攔截、不快取，確保即時資料永遠是最新。 */
-const CACHE='wc2026-v4.9.3'; // 2026-12-12：開場畫面（專屬插畫，每次開啟）＋manifest 啟動底色改深色
+const CACHE='wc2026-v4.9.4'; // 2026-12-13：安裝圖示換 GPT 插畫（足球）＋分享卡重產。上一版 v4.9.3＝2026-12-12 開場畫面
 const SHELL = [
   './',
   './index.html',
