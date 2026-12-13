@@ -7,6 +7,7 @@
 - 主因：舊圖示上寫「FIFA 2026」有商標風險。新圖＝GPT 插畫足球（無字、無 FIFA 標誌），正式檔 `05_品牌資源\03_App圖示_正式檔\02_安裝icon_其他家族\fifa26\`（舊版備份在同層 `_backup_署名8統一大小前_20261213\fifa26\`）。
 - 換檔（`sync_app_icons.py`＋`sync_svg.py` 以畫面比對換同尺寸）：apple-touch-icon.png、favicon-32.png、icon-192／512.png、icon-maskable-512.png、favicon.svg（內嵌 64px）。分享卡 `og-fifa26.png` 用共用母版 `og_app_card.py 800` 重產；og:image／twitter:image `?v=20261202→20261213`。
 - **只換圖示**，App 名稱與文字未改（manifest、og 標題／描述本來就沒有 FIFA 字樣；只有檔名 og-fifa26.png 與程式內 FIFA 官方賽果連結含 FIFA）。
+- 部署：push 前 github.io 的 index.html／sw.js／manifest 與 HEAD（fa25c3d）去 CR 後一致；push 763eb96 到 main，github.io 10 檔與 commit 逐位元相同（sw wc2026-v4.9.4）。ridgeline-apps 合併站以線上 69c82e79 為基準對齊（他端 travel0614／namecardforlucas／jianlai 差異檔換回線上版），部署 **4eae1d66**（只上傳 footballscore 9 檔），部署網址與正式網址 124 檔逐檔相同。
 
 ## 2026-12-12 · 開場畫面（專屬插畫「夜間球場」，每次開啟都出現；sw wc2026-v4.9.2→wc2026-v4.9.3）
 - 老闆 2026-12-12 指示第三批新增開場，照開場母版 D 專屬插畫版（`04_管理工具\08_開場畫面母版`，設定 `configs/800.json`、樣式 `d/800.css`）。`python inject.py 800` 注入 index.html 兩個區塊，區塊外一個位元組都沒動。
