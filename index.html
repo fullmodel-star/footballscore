@@ -832,7 +832,7 @@ self.onmessage = function(e) {
     });
   }
   
-  function sortTiedH2H(tied, simScores, matches, ne) {
+  function sortTiedH2H(tied, rows, simScores, matches, ne) { // 2026 規則：同分先比相互對戰（積分→淨勝→進球），仍平手才比小組總淨勝球、總進球
     if (tied.length <= 1) return tied;
     const h2h = {};
     tied.forEach(t => h2h[t] = { pts: 0, gd: 0, gf: 0 });
@@ -869,9 +869,9 @@ self.onmessage = function(e) {
       let subTied = tied.slice(start, end);
       if (subTied.length > 1) {
         if (subTied.length < tied.length) {
-          subTied = sortTiedH2H(subTied, simScores, matches, ne);
+          subTied = sortTiedH2H(subTied, rows, simScores, matches, ne);
         } else {
-          subTied.sort((a, b) => ne[b] - ne[a] || Math.random() - 0.5);
+          subTied.sort((a, b) => rows[b].gd - rows[a].gd || rows[b].gf - rows[a].gf || ne[b] - ne[a] || Math.random() - 0.5);
         }
       }
       result = result.concat(subTied);
@@ -883,24 +883,19 @@ self.onmessage = function(e) {
   function sortGroup(teamIndices, rows, simScores, matches, ne) {
     teamIndices.sort((a, b) => {
       const rA = rows[a], rB = rows[b];
-      if (rB.pts !== rA.pts) return rB.pts - rA.pts;
-      if (rB.gd !== rA.gd) return rB.gd - rA.gd;
-      if (rB.gf !== rA.gf) return rB.gf - rA.gf;
-      return 0;
+      return rB.pts - rA.pts;
     });
     let result = [];
     let start = 0;
     while (start < teamIndices.length) {
       let end = start + 1;
       while (end < teamIndices.length &&
-             rows[teamIndices[start]].pts === rows[teamIndices[end]].pts &&
-             rows[teamIndices[start]].gd === rows[teamIndices[end]].gd &&
-             rows[teamIndices[start]].gf === rows[teamIndices[end]].gf) {
+             rows[teamIndices[start]].pts === rows[teamIndices[end]].pts) {
         end++;
       }
       let tied = teamIndices.slice(start, end);
       if (tied.length > 1) {
-        tied = sortTiedH2H(tied, simScores, matches, ne);
+        tied = sortTiedH2H(tied, rows, simScores, matches, ne);
       }
       result = result.concat(tied);
       start = end;
@@ -1725,7 +1720,7 @@ async function updateScores(btn){
   if(kn>0)msg.push(`淘汰賽官方對陣/賽果鎖定 ${kn} 筆`);
   alert(msg.length?msg.join('；')+'！':`資料來源（${src}）沒有新的完賽比分。`);
 }
-function sortTiedH2H(tied, simScores, matches, ne) {
+function sortTiedH2H(tied, rows, simScores, matches, ne) { // 2026 規則：同分先比相互對戰（積分→淨勝→進球），仍平手才比小組總淨勝球、總進球
   if (tied.length <= 1) return tied;
   const h2h = {};
   tied.forEach(t => h2h[t] = { pts: 0, gd: 0, gf: 0 });
@@ -1762,9 +1757,9 @@ function sortTiedH2H(tied, simScores, matches, ne) {
     let subTied = tied.slice(start, end);
     if (subTied.length > 1) {
       if (subTied.length < tied.length) {
-        subTied = sortTiedH2H(subTied, simScores, matches, ne);
+        subTied = sortTiedH2H(subTied, rows, simScores, matches, ne);
       } else {
-        subTied.sort((a, b) => ne[b] - ne[a] || Math.random() - 0.5);
+        subTied.sort((a, b) => rows[b].gd - rows[a].gd || rows[b].gf - rows[a].gf || ne[b] - ne[a] || Math.random() - 0.5);
       }
     }
     result = result.concat(subTied);
@@ -1775,24 +1770,19 @@ function sortTiedH2H(tied, simScores, matches, ne) {
 function sortGroup(teamIndices, rows, simScores, matches, ne) {
   teamIndices.sort((a, b) => {
     const rA = rows[a], rB = rows[b];
-    if (rB.pts !== rA.pts) return rB.pts - rA.pts;
-    if (rB.gd !== rA.gd) return rB.gd - rA.gd;
-    if (rB.gf !== rA.gf) return rB.gf - rA.gf;
-    return 0;
+    return rB.pts - rA.pts;
   });
   let result = [];
   let start = 0;
   while (start < teamIndices.length) {
     let end = start + 1;
     while (end < teamIndices.length &&
-           rows[teamIndices[start]].pts === rows[teamIndices[end]].pts &&
-           rows[teamIndices[start]].gd === rows[teamIndices[end]].gd &&
-           rows[teamIndices[start]].gf === rows[teamIndices[end]].gf) {
+           rows[teamIndices[start]].pts === rows[teamIndices[end]].pts) {
       end++;
     }
     let tied = teamIndices.slice(start, end);
     if (tied.length > 1) {
-      tied = sortTiedH2H(tied, simScores, matches, ne);
+      tied = sortTiedH2H(tied, rows, simScores, matches, ne);
     }
     result = result.concat(tied);
     start = end;
@@ -1867,7 +1857,7 @@ function viewTeams(){
         ps.forEach((p,pi)=>{
           const s=st[pi]||0;
           h+=`<div class="prow st${s}">
-            <span class="pp">${p[1]}</span><span class="pn">${p[0]}</span>
+            <span class="pp">${p[1]}</span><span class="pn">${escN(p[0])}</span>
             <span class="pw">${'★'.repeat(p[2])}</span>
             <select onchange="setPState(${i},${pi},+this.value)">${STATE_NAMES.map((nm,si)=>`<option value="${si}" ${s===si?'selected':''}>${nm}</option>`).join('')}</select>
           </div>`;
@@ -2055,10 +2045,10 @@ function viewNews(){
     h+=`<div class="newsitem ${n.on?'':'off'}">
       <div class="nt">
         <label class="switch"><input type="checkbox" aria-label="切換此新聞是否套用" ${n.on?'checked':''} onchange="S.news[${k}].on=this.checked;save();render()"><i></i></label>
-        <b>${TEAMS[n.t][5]} ${TEAMS[n.t][1]}｜${n.srcId?`<span lang="en">${escN(n.title)}</span>`:n.title}</b>
+        <b>${TEAMS[n.t][5]} ${TEAMS[n.t][1]}｜${n.srcId?`<span lang="en">${escN(n.title)}</span>`:escN(n.title)}</b>
         <span class="tagD ${n.delta>=0?'pos':'neg'}">${sgn(n.delta)}</span>
       </div>
-      ${n.url?`<div class="nd">${newsSrcLine(n.src,n.pub,n.url)}</div>`:(n.detail?`<div class="nd">${n.detail}</div>`:'')}
+      ${n.url?`<div class="nd">${newsSrcLine(n.src,n.pub,n.url)}</div>`:(n.detail?`<div class="nd">${escN(n.detail)}</div>`:'')}
       <div class="nc">影響 Elo：<input type="number" value="${n.delta}" onchange="S.news[${k}].delta=parseInt(this.value)||0;save();render()">
       <button class="del" onclick="if(confirm('刪除這則新聞？')){S.news.splice(${k},1);save();render()}">🗑 刪除</button></div>
     </div>`;
